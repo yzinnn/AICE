@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f4f5f7">
+  <title>AICE Associate 블록 코딩</title>
+  <meta name="description" content="AICE Associate 기출동형 1~4회의 Python 코드 블록을 순서대로 조립하는 연습장">
+  <link rel="stylesheet" href="style.css?v=8">
+  <script defer src="questions.js?v=8"></script>
+  <script defer src="app.js?v=8"></script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <span class="brand-icon" aria-hidden="true">{ }</span>
+        <div><span class="certificate">AICE ASSOCIATE</span><h1>블록 코딩</h1><span id="storage-message" role="status">기록 확인 중</span></div>
+      </div>
+      <div class="progress-wrap">
+        <div class="progress-label"><label for="progress">전체 진도</label><strong id="progress-value"></strong></div>
+        <progress id="progress"></progress>
+      </div>
+    </div>
+  </header>
+
+  <main class="layout">
+    <aside class="sidebar" aria-label="회차와 문항 이동">
+      <section class="round-navigation">
+        <h2 class="sidebar-heading">회차</h2>
+        <div class="round-list" id="round-list"></div>
+      </section>
+      <details class="question-navigation" id="question-navigation" open>
+        <summary><span>문항 이동</span><span id="round-progress" class="round-progress"></span></summary>
+        <div class="question-list" id="question-list"></div>
+      </details>
+    </aside>
+
+    <section class="workspace" aria-labelledby="prompt-title">
+      <article class="prompt-card">
+        <div class="prompt-meta"><span id="round-caption"></span><span id="question-number"></span></div>
+        <h2 id="prompt-title" tabindex="-1"></h2>
+        <div id="prompt-body" class="rich-text"></div>
+        <details id="source-details" class="source-details" hidden>
+          <summary id="source-label">문제에서 준 자료</summary>
+          <div id="source-content"></div>
+        </details>
+      </article>
+
+      <section class="card builder" id="code-exercise">
+        <pre id="history"></pre>
+        <div id="keyboard">
+          <button id="grip" type="button" aria-label="자판 위치 조절" title="위아래로 끌어서 이동"></button>
+        <div class="bar"><strong id="step"></strong><div><button id="hint">힌트</button><button id="undo">한 블록 취소</button></div></div>
+        <div id="sentence" aria-label="조립 중인 코드"></div>
+        <div id="guide" role="status"></div>
+        <div id="bank"></div>
+        </div>
+      </section>
+      <section class="choices card" id="choice-exercise" aria-labelledby="choice-title" hidden>
+        <h3 id="choice-title">답 고르기</h3>
+        <div id="choice-list" class="choice-list" role="group" aria-labelledby="choice-title"></div>
+      </section>
+
+      <section class="actions card" aria-label="채점과 문제 이동">
+        <p id="feedback" class="feedback" role="status" aria-live="polite"></p>
+        <div class="action-buttons">
+          <div class="secondary-actions">
+            <button type="button" id="reset" class="button quiet">다시 풀기</button>
+            <button type="button" id="reveal" class="button quiet" aria-expanded="false" aria-controls="solution">정답 보기</button>
+          </div>
+          <button type="button" id="check" class="button primary">채점하기</button>
+        </div>
+        <div class="page-navigation">
+          <button type="button" id="previous" class="button move">이전 문제</button>
+          <span id="page-position"></span>
+          <button type="button" id="next" class="button move">다음 문제</button>
+        </div>
+      </section>
+
+      <section class="solution card" id="solution" aria-labelledby="solution-title" hidden>
+        <div class="solution-header">
+          <h3 id="solution-title">답지</h3>
+          <button type="button" id="close-answer" class="button quiet">닫기</button>
+          <button type="button" id="copy" class="button quiet" hidden>코드 복사</button>
+        </div>
+        <div id="solution-content"></div>
+        <p class="helper" id="copy-status" role="status"></p>
+      </section>
+      
+    </section>
+  </main>
+</body>
+</html>
